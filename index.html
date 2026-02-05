@@ -630,15 +630,14 @@
             padding: 1rem 1.25rem;
             cursor: pointer;
             transition: background .15s;
-            gap: .75rem
+            gap: .75rem;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent
         }
 
         .day-head:hover {
-            background: var(--bg-glass)
-        }
-
-        .day-head:active {
-            background: rgba(255, 255, 255, 0.05)
+            background: rgba(255, 255, 255, 0.03)
         }
 
         .day-info {
@@ -665,22 +664,27 @@
         .day-tag {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: .3rem;
-            padding: .3rem .65rem;
+            padding: .35rem .65rem;
             border-radius: 6px;
             font-size: .7rem;
             font-weight: 600;
-            font-variant-numeric: tabular-nums
+            font-variant-numeric: tabular-nums;
+            height: 26px;
+            box-sizing: border-box
         }
 
         .day-tag svg {
-            width: 12px;
-            height: 12px
+            width: 11px;
+            height: 11px;
+            flex-shrink: 0
         }
 
         .day-tag.classes {
             background: rgba(91, 160, 255, 0.15);
-            color: var(--blue)
+            color: var(--blue);
+            min-width: 38px
         }
 
         .day-tag.classes svg {
@@ -689,7 +693,8 @@
 
         .day-tag.hours {
             background: rgba(167, 139, 250, 0.15);
-            color: var(--purple)
+            color: var(--purple);
+            min-width: 55px
         }
 
         .day-tag.hours svg {
@@ -698,7 +703,8 @@
 
         .day-tag.time {
             background: rgba(52, 211, 153, 0.12);
-            color: var(--green)
+            color: var(--green);
+            min-width: 95px
         }
 
         .chevron {
