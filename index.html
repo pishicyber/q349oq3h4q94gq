@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0c14">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Schedule | Spring 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --bg: #050510;
+            --bg-elevated: #0d0d1a;
+            --bg-card: rgba(20, 20, 40, 0.75);
+            --bg-glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --border-card: rgba(255, 255, 255, 0.15);
+            --border-active: rgba(99, 179, 255, 0.6);
+            --text: #fff;
+            --text-sec: #c0c0d0;
+            --text-dim: #7a7a8a;
+            --blue: #5ba0ff;
+            --purple: #a78bfa;
+            --cyan: #22d3ee;
+            --green: #34d399;
+            --yellow: #fcd34d;
+            --orange: #fb923c;
+            --lecture: var(--blue);
+            --lab: var(--cyan);
+            --shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+            --header-height: 140px;
+        }
+
+        html {
+            font-size: 18px;
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--header-height) + 2rem);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: #0a0a12;
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased
+        }
+
+        /* Animated Gradient Background */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 10% 10%, rgba(99, 102, 241, 0.25), transparent 50%),
+                radial-gradient(ellipse 70% 50% at 90% 20%, rgba(139, 92, 246, 0.2), transparent 50%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(34, 211, 238, 0.18), transparent 50%),
+                radial-gradient(ellipse 50% 40% at 20% 90%, rgba(52, 211, 153, 0.15), transparent 50%),
+                radial-gradient(ellipse 90% 60% at 50% 50%, rgba(91, 160, 255, 0.1), transparent 60%);
+            animation: meshShift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        @keyframes meshShift {
+
+            0%,
+            100% {
+                filter: hue-rotate(0deg) brightness(1);
+                transform: scale(1)
+            }
+
+            25% {
+                filter: hue-rotate(10deg) brightness(1.05);
+                transform: scale(1.02)
+            }
+
+            50% {
+                filter: hue-rotate(-5deg) brightness(0.95);
+                transform: scale(1)
+            }
+
+            75% {
+                filter: hue-rotate(15deg) brightness(1.02);
+                transform: scale(1.01)
+            }
+        }
+
+        /* Floating Orbs */
+        .bg-effects {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            mix-blend-mode: screen
+        }
+
+        .orb-1 {
+            width: 50vmax;
+            height: 50vmax;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, rgba(139, 92, 246, 0.3) 30%, transparent 60%);
+            top: -20%;
+            left: -15%;
+            animation: float1 18s ease-in-out infinite
+        }
+
+        .orb-2 {
+            width: 45vmax;
+            height: 45vmax;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.45) 0%, rgba(52, 211, 153, 0.25) 30%, transparent 60%);
+            bottom: -20%;
+            right: -10%;
+            animation: float2 22s ease-in-out infinite
+        }
+
+        .orb-3 {
+            width: 35vmax;
+            height: 35vmax;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.3) 0%, rgba(236, 72, 153, 0.2) 30%, transparent 60%);
+            top: 50%;
+            left: 60%;
+            animation: float3 25s ease-in-out infinite
+        }
+
+        @keyframes float1 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg)
+            }
+
+            25% {
+                transform: translate(5%, 10%) rotate(5deg)
+            }
+
+            50% {
+                transform: translate(-5%, 5%) rotate(-3deg)
+            }
+
+            75% {
+                transform: translate(3%, -5%) rotate(2deg)
+            }
+        }
+
+        @keyframes float2 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg)
+            }
+
+            33% {
+                transform: translate(-8%, -5%) rotate(-5deg)
+            }
+
+            66% {
+                transform: translate(5%, 8%) rotate(3deg)
+            }
+        }
+
+        @keyframes float3 {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1)
+            }
+
+            50% {
+                transform: translate(-10%, -10%) scale(1.1)
+            }
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            padding-top: calc(1.5rem + var(--safe-top));
+            padding-bottom: calc(6rem + var(--safe-bottom));
+            position: relative;
+            z-index: 1
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: fadeUp .6s ease-out
+        }
+
+        .semester-badge {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .4rem 1rem;
+            background: linear-gradient(135deg, rgba(91, 160, 255, 0.15), rgba(167, 139, 250, 0.15));
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            font-size: .8rem;
+            font-weight: 600;
+            color: var(--text-sec);
+            margin-bottom: 1rem;
+            backdrop-filter: blur(10px);
+            cursor: pointer
+        }
+
+        .stats-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            margin-left: .25rem
+        }
+
+        .stats-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-sec);
+            transition: stroke .2s
+        }
+
+        .semester-badge:hover .stats-icon svg {
+            stroke: var(--blue)
+        }
+
+        .stats-tooltip {
+            position: absolute;
+            top: calc(100% + 10px);
+            left: 50%;
+            transform: translateX(-50%) translateY(-5px);
+            display: flex;
+            gap: 1rem;
+            padding: .75rem 1.25rem;
+            background: rgba(15, 15, 30, 0.95);
+            border: 1px solid var(--border-card);
+            border-radius: 12px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all .2s;
+            z-index: 200;
+            white-space: nowrap
+        }
+
+        .semester-badge:hover .stats-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        .stat-item {
+            text-align: center
+        }
+
+        .stat-item-val {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--blue)
+        }
+
+        .stat-item-lbl {
+            font-size: .65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        /* Quick Nav */
+        .quick-nav {
+            display: flex;
+            justify-content: center;
+            gap: .5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap
+        }
+
+        .quick-btn {
+            padding: .5rem 1rem;
+            background: rgba(25, 25, 50, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-sec);
+            font-size: .85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+            backdrop-filter: blur(8px)
+        }
+
+        .quick-btn:hover {
+            background: rgba(91, 160, 255, 0.15);
+            border-color: var(--blue);
+            color: #fff;
+            transform: translateY(-2px)
+        }
+
+        .quick-btn:active {
+            transform: translateY(0)
+        }
+
+        .quick-btn.today {
+            background: linear-gradient(135deg, rgba(91, 160, 255, 0.2), rgba(167, 139, 250, 0.15));
+            border-color: var(--blue);
+            color: #fff
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            background: linear-gradient(135deg, #fff 30%, var(--text-sec));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: var(--text-dim);
+            margin-top: .5rem
+        }
+
+        /* Live Bar */
+        .live-bar {
+            position: sticky;
+            top: 1rem;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.5rem;
+            z-index: 100;
+            box-shadow: var(--shadow);
+            animation: fadeUp .6s ease-out .1s both
+        }
+
+        .live-bar::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: 21px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), transparent, rgba(255, 255, 255, 0.05));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 1px;
+            pointer-events: none
+        }
+
+        .live-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap
+        }
+
+        .time-section {
+            display: flex;
+            align-items: center;
+            gap: .75rem
+        }
+
+        .time-wrap {
+            display: flex;
+            align-items: center;
+            gap: .75rem
+        }
+
+        .live-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--green);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--green);
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .5;
+                transform: scale(1.3)
+            }
+        }
+
+        .clock {
+            font-size: 2.5rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -.02em
+        }
+
+        .date {
+            font-size: .9rem;
+            color: var(--text-dim);
+            font-weight: 500
+        }
+
+        /* Next Class */
+        .next-class {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            border-left: 4px solid var(--blue);
+            transition: all .2s ease
+        }
+
+        .next-class.lab {
+            border-left-color: var(--cyan)
+        }
+
+        .next-class.break {
+            border-left-color: var(--green);
+            background: rgba(52, 211, 153, 0.08)
+        }
+
+        .next-info {
+            flex: 1;
+            min-width: 0
+        }
+
+        .next-label {
+            font-size: .7rem;
+            font-weight: 700;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: .1em
+        }
+
+        .next-name {
+            font-size: 1.15rem;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .next-meta {
+            font-size: .85rem;
+            color: var(--text-sec);
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            margin-top: .2rem
+        }
+
+        .next-meta .room {
+            color: var(--yellow);
+            font-weight: 600
+        }
+
+        .countdown {
+            padding: .75rem 1.25rem;
+            background: linear-gradient(135deg, rgba(252, 211, 77, 0.12), rgba(251, 146, 60, 0.1));
+            border: 1px solid rgba(252, 211, 77, 0.25);
+            border-radius: 12px;
+            text-align: center
+        }
+
+        .countdown-val {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--yellow);
+            font-variant-numeric: tabular-nums
+        }
+
+        .countdown-lbl {
+            font-size: .65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: .05em
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: fadeUp .6s ease-out .2s both
+        }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 14px;
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-card);
+            transition: transform .2s, border-color .2s
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-active)
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(91, 160, 255, 0.15), rgba(167, 139, 250, 0.1))
+        }
+
+        .stat-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--blue)
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 700
+        }
+
+        .stat-lbl {
+            font-size: .75rem;
+            color: var(--text-dim)
+        }
+
+        .stats {
+            display: none
+        }
+
+        /* Schedule Grid */
+        .schedule {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))
+        }
+
+        /* Day Card */
+        .day {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border-card);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all .25s ease;
+            animation: fadeUp .5s ease-out both;
+            box-shadow: var(--shadow-card);
+            scroll-margin-top: calc(var(--header-height) + 2rem);
+        }
+
+        .day:nth-child(1) {
+            animation-delay: .15s
+        }
+
+        .day:nth-child(2) {
+            animation-delay: .2s
+        }
+
+        .day:nth-child(3) {
+            animation-delay: .25s
+        }
+
+        .day:nth-child(4) {
+            animation-delay: .3s
+        }
+
+        .day:hover {
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5)
+        }
+
+        .day.today {
+            border-color: var(--border-active);
+            box-shadow: 0 0 50px rgba(91, 160, 255, 0.2), var(--shadow-card)
+        }
+
+        .day.today .day-title {
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text
+        }
+
+        .day-head {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            transition: background .15s;
+            gap: .75rem
+        }
+
+        .day-head:hover {
+            background: var(--bg-glass)
+        }
+
+        .day-head:active {
+            background: rgba(255, 255, 255, 0.05)
+        }
+
+        .day-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+            min-width: 0
+        }
+
+        .day-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            white-space: nowrap;
+            min-width: 95px
+        }
+
+        .day-meta {
+            display: flex;
+            align-items: center;
+            gap: .4rem
+        }
+
+        .day-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            padding: .3rem .65rem;
+            border-radius: 6px;
+            font-size: .7rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums
+        }
+
+        .day-tag svg {
+            width: 12px;
+            height: 12px
+        }
+
+        .day-tag.classes {
+            background: rgba(91, 160, 255, 0.15);
+            color: var(--blue)
+        }
+
+        .day-tag.classes svg {
+            stroke: var(--blue)
+        }
+
+        .day-tag.hours {
+            background: rgba(167, 139, 250, 0.15);
+            color: var(--purple)
+        }
+
+        .day-tag.hours svg {
+            stroke: var(--purple)
+        }
+
+        .day-tag.time {
+            background: rgba(52, 211, 153, 0.12);
+            color: var(--green)
+        }
+
+        .chevron {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: transform .3s, background .2s;
+            flex-shrink: 0
+        }
+
+        .chevron svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-sec);
+            transition: transform .3s
+        }
+
+        .day.open .chevron svg {
+            transform: rotate(180deg)
+        }
+
+        /* Timeline */
+        .timeline {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease-in-out
+        }
+
+        .day.open .timeline {
+            max-height: 2000px
+        }
+
+        .timeline-inner {
+            padding: 1rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            border-top: 1px solid var(--border);
+            margin-top: .5rem;
+            background: rgba(0, 0, 0, 0.2)
+        }
+
+        /* Class Item */
+        .class {
+            position: relative;
+            padding: 1rem 1.25rem;
+            background: rgba(30, 30, 50, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--lecture);
+            border-radius: 12px;
+            transition: all .2s
+        }
+
+        .class:hover {
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateX(4px)
+        }
+
+        .class:active {
+            transform: translateX(2px);
+            background: rgba(255, 255, 255, 0.07)
+        }
+
+        .class.lab {
+            border-left-color: var(--lab)
+        }
+
+        .class.now {
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.1), rgba(34, 211, 238, 0.08));
+            border-color: rgba(52, 211, 153, 0.4);
+            box-shadow: 0 0 30px rgba(52, 211, 153, 0.1)
+        }
+
+        .class.now::after {
+            content: 'NOW';
+            position: absolute;
+            top: .75rem;
+            right: .75rem;
+            padding: .2rem .5rem;
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            color: var(--bg);
+            font-size: .6rem;
+            font-weight: 700;
+            letter-spacing: .08em;
+            border-radius: 4px;
+            animation: pulse 2s infinite
+        }
+
+        .class.done {
+            opacity: .4
+        }
+
+        /* Progress bar for current class */
+        .class-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green), var(--cyan));
+            border-radius: 0 3px 0 0;
+            transition: width .5s linear
+        }
+
+        .class-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: .75rem;
+            margin-bottom: .4rem
+        }
+
+        .class-name {
+            font-size: 1.15rem;
+            font-weight: 600
+        }
+
+        .class-type {
+            padding: .25rem .65rem;
+            border-radius: 6px;
+            font-size: .65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .04em
+        }
+
+        .class-type.lecture {
+            background: rgba(91, 160, 255, 0.15);
+            color: var(--blue);
+            border: 1px solid rgba(91, 160, 255, 0.25)
+        }
+
+        .class-type.lab {
+            background: rgba(34, 211, 238, 0.15);
+            color: var(--cyan);
+            border: 1px solid rgba(34, 211, 238, 0.25)
+        }
+
+        .class-bot {
+            display: flex;
+            gap: 1.25rem;
+            font-size: .95rem;
+            color: var(--text-sec)
+        }
+
+        .class-bot svg {
+            width: 16px;
+            height: 16px;
+            opacity: .7;
+            flex-shrink: 0;
+            margin-right: .3rem
+        }
+
+        .class-bot .room {
+            color: var(--yellow);
+            font-weight: 600
+        }
+
+        /* Break */
+        .break {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .5rem 1rem;
+            background: rgba(52, 211, 153, 0.06);
+            border-left: 3px solid var(--green);
+            border-radius: 8px;
+            font-size: .85rem;
+            color: var(--text-sec)
+        }
+
+        .break svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--green)
+        }
+
+        .break span {
+            color: var(--green);
+            font-weight: 600
+        }
+
+        /* Scroll Top */
+        .scroll-btn {
+            position: fixed;
+            bottom: calc(1.5rem + var(--safe-bottom));
+            right: 1.5rem;
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(.9);
+            transition: all .25s;
+            box-shadow: 0 4px 20px rgba(91, 160, 255, 0.4);
+            z-index: 50
+        }
+
+        .scroll-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1)
+        }
+
+        .scroll-btn:hover {
+            transform: translateY(-3px) scale(1.05)
+        }
+
+        .scroll-btn:active {
+            transform: scale(.95)
+        }
+
+        .scroll-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: #fff
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* Mobile */
+        @media(max-width:768px) {
+            html {
+                font-size: 16px
+            }
+
+            .container {
+                padding: 1rem;
+                padding-bottom: calc(5rem + var(--safe-bottom))
+            }
+
+            .live-bar {
+                position: relative;
+                top: 0;
+                padding: 1rem
+            }
+
+            .live-content {
+                flex-direction: column;
+                align-items: stretch;
+                gap: .75rem
+            }
+
+            .time-section {
+                justify-content: space-between
+            }
+
+            .clock {
+                font-size: 2rem
+            }
+
+            .next-class {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            .countdown {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center
+            }
+
+            .stats {
+                grid-template-columns: 1fr
+            }
+
+            .schedule {
+                grid-template-columns: 1fr
+            }
+
+            .day-head {
+                flex-wrap: wrap;
+                gap: .75rem
+            }
+
+            .day-stats {
+                order: 3;
+                width: 100%
+            }
+
+            .class-bot {
+                flex-direction: column;
+                gap: .4rem
+            }
+
+            .scroll-btn {
+                width: 48px;
+                height: 48px;
+                bottom: calc(1rem + var(--safe-bottom));
+                right: 1rem
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="bg-mesh"></div>
+    <div class="bg-effects">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    <div class="container">
+        <header class="header">
+            <div class="semester-badge">
+                📅 Spring Semester 2026
+                <span class="stats-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </span>
+                <div class="stats-tooltip">
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="sClasses">10</div>
+                        <div class="stat-item-lbl">Classes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="sHours">15h</div>
+                        <div class="stat-item-lbl">Hours</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-item-val" id="sDays">4</div>
+                        <div class="stat-item-lbl">Days</div>
+                    </div>
+                </div>
+            </div>
+            <h1>My Schedule</h1>
+            <p class="subtitle">Real-time updates • Your classes at a glance</p>
+        </header>
+        <nav class="quick-nav" id="quickNav"></nav>
+        <div class="live-bar">
+            <div class="live-content">
+                <div class="time-section">
+                    <div class="time-wrap">
+                        <div class="live-dot"></div>
+                        <div class="clock" id="clock">--:--:--</div>
+                    </div>
+                    <div class="date" id="date">Loading...</div>
+                </div>
+                <div class="next-class" id="nextCard">
+                    <div class="next-info">
+                        <div class="next-label" id="nextLabel">Next Class</div>
+                        <div class="next-name" id="nextName">Loading...</div>
+                        <div class="next-meta"><span id="nextTime">--:--</span><span class="room"
+                                id="nextRoom">---</span></div>
+                    </div>
+                </div>
+                <div class="countdown">
+                    <div class="countdown-val" id="cdVal">--:--</div>
+                    <div class="countdown-lbl" id="cdLbl">until start</div>
+                </div>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
+                    </svg></div>
+                <div>
+                    <div class="stat-val" id="sClasses">0</div>
+                    <div class="stat-lbl">Classes</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <polyline points="12 6 12 12 16 14" />
+                    </svg></div>
+                <div>
+                    <div class="stat-val" id="sHours">0h</div>
+                    <div class="stat-lbl">Total Hours</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" />
+                        <line x1="16" y1="2" x2="16" y2="6" />
+                        <line x1="8" y1="2" x2="8" y2="6" />
+                        <line x1="3" y1="10" x2="21" y2="10" />
+                    </svg></div>
+                <div>
+                    <div class="stat-val" id="sDays">0</div>
+                    <div class="stat-lbl">Class Days</div>
+                </div>
+            </div>
+        </div>
+        <main class="schedule" id="grid"></main>
+    </div>
+    <button class="scroll-btn" id="scrollBtn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2">
+            <polyline points="18 15 12 9 6 15" />
+        </svg></button>
+    <script>
+        const S = { Monday: [{ n: "Foundations of Informatics 2.", t: "lecture", time: "16:45–18:15", r: "A019" }], Tuesday: [{ n: "Quality Management", t: "lecture", time: "07:45–09:15", r: "A216" }, { n: "Foundations of Informatics 2.", t: "lab", time: "16:45–18:15", r: "A116" }], Wednesday: [{ n: "Programming 3.", t: "lecture", time: "07:45–09:15", r: "A119" }, { n: "Programming 3.", t: "lab", time: "09:30–11:00", r: "A119" }, { n: "Software Engineering", t: "lecture", time: "11:15–12:45", r: "A201" }, { n: "Cyber security", t: "lecture", time: "13:15–14:45", r: "A214" }, { n: "Information and code theory", t: "lecture", time: "16:45–18:15", r: "A017" }], Thursday: [{ n: "Electronics 1.", t: "lecture", time: "07:45–09:15", r: "A204" }, { n: "Electronics 1.", t: "lab", time: "11:15–12:45", r: "A118" }] };
+        const D = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        let dayIdx, nowMin;
+
+        const parse = s => { const [a, b] = s.split('–'); const [sh, sm] = a.split(':').map(Number); const [eh, em] = b.split(':').map(Number); return { sh, sm, eh, em } };
+        const toMin = (h, m) => h * 60 + m;
+        const fmt = m => { const h = Math.floor(m / 60), mm = m % 60; return h > 0 && mm > 0 ? `${h}h ${mm}m` : h > 0 ? `${h}h` : `${mm}m` };
+        const brk = (a, b) => { const ae = parse(a.time), bs = parse(b.time); return fmt(toMin(bs.sh, bs.sm) - toMin(ae.eh, ae.em)) };
+
+        function stats() { let c = 0, m = 0, d = 0; Object.values(S).forEach(x => { if (x.length) { d++; c += x.length; m += x.length * 90 } }); document.getElementById('sClasses').textContent = c; document.getElementById('sHours').textContent = fmt(m); document.getElementById('sDays').textContent = d }
+
+        function upNext() {
+            const now = new Date(); dayIdx = now.getDay(); const day = D[dayIdx]; nowMin = now.getHours() * 60 + now.getMinutes();
+            document.getElementById('clock').textContent = now.toLocaleTimeString('en-GB', { hour12: false });
+            document.getElementById('date').textContent = `${D[dayIdx]}, ${M[now.getMonth()]} ${now.getDate()}`;
+            let nx = null, nd = null, du = 0;
+            if (S[day]) for (const c of S[day]) { const t = parse(c.time); if (toMin(t.sh, t.sm) > nowMin) { nx = c; nd = day; break } }
+            if (!nx) for (let i = 1; i <= 7; i++) { const cd = D[(dayIdx + i) % 7]; if (S[cd]?.length) { nx = S[cd][0]; nd = cd; du = i; break } }
+            const card = document.getElementById('nextCard');
+            if (nx) {
+                const t = parse(nx.time), st = toMin(t.sh, t.sm); let until = du === 0 ? st - nowMin : (1440 - nowMin) + (du - 1) * 1440 + st;
+                const days = Math.floor(until / 1440), hrs = Math.floor((until % 1440) / 60), mins = until % 60;
+                card.className = 'next-class ' + nx.t; let isBreak = false;
+                if (S[day]) for (let i = 0; i < S[day].length - 1; i++) { const ct = parse(S[day][i].time), nt = parse(S[day][i + 1].time); if (nowMin >= toMin(ct.eh, ct.em) && nowMin < toMin(nt.sh, nt.sm)) { isBreak = true; break } }
+                document.getElementById('nextLabel').textContent = isBreak ? 'Break Time' : 'Next Class';
+                document.getElementById('nextName').textContent = nx.n;
+                document.getElementById('nextTime').textContent = `${nd}${du > 0 ? ` (+${du}d)` : ''} at ${nx.time.split('–')[0]}`;
+                document.getElementById('nextRoom').textContent = nx.r;
+                document.getElementById('cdVal').textContent = days > 0 ? `${days}d ${hrs}h ${mins}m` : hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`;
+                if (isBreak) { card.classList.add('break'); document.getElementById('cdLbl').textContent = 'until next' } else { document.getElementById('cdLbl').textContent = 'until start' }
+            }
+            else { card.className = 'next-class'; document.getElementById('nextLabel').textContent = 'Free Time'; document.getElementById('nextName').textContent = 'No upcoming classes'; document.getElementById('nextTime').textContent = 'Enjoy!'; document.getElementById('nextRoom').textContent = ''; document.getElementById('cdVal').textContent = '∞'; document.getElementById('cdLbl').textContent = '' }
+            upStates()
+        }
+
+        function upStates() {
+            const day = D[dayIdx]; document.querySelectorAll('.day').forEach(d => d.classList.toggle('today', d.dataset.day === day));
+            document.querySelectorAll('.class').forEach(c => {
+                c.classList.remove('now', 'done'); const pb = c.querySelector('.class-progress'); if (pb) pb.style.width = '0%';
+                if (c.dataset.day === day) {
+                    const t = parse(c.dataset.time), st = toMin(t.sh, t.sm), et = toMin(t.eh, t.em);
+                    if (nowMin >= st && nowMin <= et) { c.classList.add('now'); if (pb) { const pct = ((nowMin - st) / (et - st)) * 100; pb.style.width = pct + '%' } }
+                    else if (nowMin > et) c.classList.add('done')
+                }
+            })
+        }
+
+        function render() {
+            const g = document.getElementById('grid'); const upcoming = getUpcoming();
+            ['Monday', 'Tuesday', 'Wednesday', 'Thursday'].filter(d => S[d]?.length).forEach(day => {
+                const cl = S[day], first = parse(cl[0].time), last = parse(cl[cl.length - 1].time);
+                const total = toMin(last.eh, last.em) - toMin(first.sh, first.sm);
+                const d = document.createElement('article'); d.className = 'day' + (day === upcoming ? ' open' : ''); d.dataset.day = day;
+                let items = ''; cl.forEach((c, i) => {
+                    items += `<div class="class ${c.t}" data-day="${day}" data-time="${c.time}"><div class="class-progress"></div><div class="class-top"><span class="class-name">${c.n}</span><span class="class-type ${c.t}">${c.t}</span></div><div class="class-bot"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${c.time}</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="room">${c.r}</span></span></div></div>`;
+                    if (i < cl.length - 1) items += `<div class="break"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg>Break: <span>${brk(c, cl[i + 1])}</span></div>`
+                });
+                d.innerHTML = `<div class="day-head"><div class="day-info"><span class="day-title">${day}</span><div class="day-meta"><span class="day-tag classes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>${cl.length}</span><span class="day-tag hours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>${fmt(total)}</span><span class="day-tag time">${String(first.sh).padStart(2, '0')}:${String(first.sm).padStart(2, '0')}–${String(last.eh).padStart(2, '0')}:${String(last.em).padStart(2, '0')}</span></div></div><div class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div></div><div class="timeline"><div class="timeline-inner">${items}</div></div>`;
+                g.appendChild(d); d.querySelector('.day-head').onclick = () => d.classList.toggle('open')
+            })
+        }
+
+        function getUpcoming() {
+            const now = new Date(); const di = now.getDay(); const nm = now.getHours() * 60 + now.getMinutes(); const day = D[di];
+            if (S[day]?.length) { const last = S[day][S[day].length - 1]; const t = parse(last.time); if (nm < toMin(t.eh, t.em)) return day }
+            for (let i = 1; i <= 7; i++) { const cd = D[(di + i) % 7]; if (S[cd]?.length) return cd } return null
+        }
+
+        function buildQuickNav() {
+            const nav = document.getElementById('quickNav');
+            const today = D[new Date().getDay()];
+            ['Monday', 'Tuesday', 'Wednesday', 'Thursday'].filter(d => S[d]?.length).forEach(day => {
+                const btn = document.createElement('button');
+                btn.className = 'quick-btn' + (day === today ? ' today' : '');
+                btn.textContent = day.slice(0, 3);
+                btn.onclick = () => {
+                    const card = document.querySelector(`.day[data-day="${day}"]`);
+                    if (card) {
+                        document.querySelectorAll('.day').forEach(d => d.classList.remove('open'));
+                        card.classList.add('open');
+                        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                    }
+                };
+                nav.appendChild(btn);
+            });
+        }
+
+        const sb = document.getElementById('scrollBtn');
+        window.onscroll = () => sb.classList.toggle('show', window.scrollY > 300);
+        sb.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        render(); buildQuickNav(); stats(); upNext(); setInterval(upNext, 1000);
+    </script>
+</body>
+
+</html>
